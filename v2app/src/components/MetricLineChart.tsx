@@ -28,17 +28,17 @@ export function MetricLineChart({ data, title, yAxisLabel, agents, yDomain }: Ch
               dataKey="step" 
               type="number"
               domain={['dataMin', 'dataMax']}
-              tick={{ fontSize: 12, fill: '#6B7280' }}
+              tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }}
               tickLine={false}
               axisLine={{ stroke: '#E5E7EB' }}
-              label={{ value: 'Steps', position: 'bottom', fill: '#6B7280', fontSize: 12, offset: 5 }}
+              label={{ value: 'Steps', position: 'bottom', fill: '#1F2937', fontSize: 13, fontWeight: 'bold', offset: 5 }}
             />
             <YAxis 
               domain={yDomain || ['auto', 'auto']}
-              tick={{ fontSize: 12, fill: '#6B7280' }}
+              tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }}
               tickLine={false}
               axisLine={{ stroke: '#E5E7EB' }}
-              label={{ value: yAxisLabel, angle: -90, position: 'insideLeft', fill: '#6B7280', fontSize: 12 }}
+              label={{ value: yAxisLabel, angle: -90, position: 'insideLeft', fill: '#1F2937', fontSize: 13, fontWeight: 'bold' }}
             />
             <Tooltip 
               contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
@@ -48,7 +48,9 @@ export function MetricLineChart({ data, title, yAxisLabel, agents, yDomain }: Ch
               labelFormatter={(label) => `Step: ${label}`}
             />
             <Legend 
-              wrapperStyle={{ fontSize: 12, paddingTop: '10px' }}
+              verticalAlign="top"
+              align="right"
+              wrapperStyle={{ fontSize: 12, fontWeight: 500, paddingBottom: '15px' }}
               iconType="circle"
               iconSize={8}
             />

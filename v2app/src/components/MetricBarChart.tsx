@@ -19,7 +19,7 @@ export function MetricBarChart({ data, title }: ChartProps) {
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
             <XAxis 
               dataKey="agentName" 
-              tick={{ fontSize: 11, fill: '#6B7280' }}
+              tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }}
               tickLine={false}
               axisLine={{ stroke: '#E5E7EB' }}
               interval={0}
@@ -27,7 +27,7 @@ export function MetricBarChart({ data, title }: ChartProps) {
               textAnchor="end"
             />
             <YAxis 
-              tick={{ fontSize: 12, fill: '#6B7280' }}
+              tick={{ fontSize: 12, fill: '#4B5563', fontWeight: 600 }}
               tickLine={false}
               axisLine={{ stroke: '#E5E7EB' }}
             />

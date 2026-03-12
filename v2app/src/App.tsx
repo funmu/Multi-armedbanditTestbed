@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AgentConfig, SimulationResults, Testbed } from './simulation/experiment';
 import { ControlPanel } from './components/ControlPanel';
-import { ResultsScoreboard } from './components/ResultsScoreboard';
 import { MetricLineChart } from './components/MetricLineChart';
 import { MetricBarChart } from './components/MetricBarChart';
 import './index.css';
@@ -9,12 +8,12 @@ import './index.css';
 function App() {
   const [results, setResults] = useState<SimulationResults | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
-  const [configuredAgents, setConfiguredAgents] = useState<{name: string, color: string}[]>([]);
+  const [configuredAgents, setConfiguredAgents] = useState<{ name: string, color: string }[]>([]);
 
   const handleRunSimulation = (kArms: number, numSteps: number, numRuns: number, agents: AgentConfig[]) => {
     setIsSimulating(true);
     setConfiguredAgents(agents.map(a => ({ name: a.name, color: a.color })));
-    
+
     // Use setTimeout to allow UI to update to "Simulating..." state before blocking main thread
     setTimeout(() => {
       try {
@@ -35,20 +34,15 @@ function App() {
 
   return (
     <div className="app-container h-screen w-screen overflow-hidden bg-gray-100 text-gray-900 flex font-sans">
-      
+
       {/* Left Column (20-25%) */}
-      <div className="left-column w-1/4 min-w-[320px] max-w-[400px] h-full flex flex-col border-r border-gray-200 overflow-y-auto bg-white z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
-        <ControlPanel 
-          onRunSimulation={handleRunSimulation} 
-          isSimulating={isSimulating} 
-          onClear={handleClear} 
+      <div className="left-column w-1/4 min-w-[320px] max-w-[400px] h-full flex flex-col border-r border-gray-200 bg-slate-50 z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)]">
+        <ControlPanel
+          onRunSimulation={handleRunSimulation}
+          isSimulating={isSimulating}
+          onClear={handleClear}
+          results={results}
         />
-        <div className="px-5 pb-6">
-          <ResultsScoreboard 
-            results={results} 
-            isSimulating={isSimulating} 
-          />
-        </div>
       </div>
 
       {/* Right Column (75-80%) Visual Canvas */}
@@ -65,16 +59,16 @@ function App() {
         ) : (
           <div className="graphs-grid w-full h-full grid grid-cols-2 grid-rows-2 gap-4 pb-4">
             <div className="chart-wrapper rounded-xl overflow-hidden shadow-sm">
-              <MetricLineChart 
+              <MetricLineChart
                 title="Average Reward Over Time"
                 yAxisLabel="Average Reward"
                 data={results?.averageReward || []}
                 agents={configuredAgents}
               />
             </div>
-            
+
             <div className="chart-wrapper rounded-xl overflow-hidden shadow-sm">
-              <MetricLineChart 
+              <MetricLineChart
                 title="% Optimal Action Over Time"
                 yAxisLabel="Optimal Action %"
                 data={results?.optimalActionPercent || []}
@@ -82,19 +76,19 @@ function App() {
                 yDomain={[0, 100]}
               />
             </div>
-            
+
             <div className="chart-wrapper rounded-xl overflow-hidden shadow-sm">
-              <MetricLineChart 
+              <MetricLineChart
                 title="Cumulative Average Reward"
                 yAxisLabel="Cumulative Avg Reward"
                 data={results?.cumulativeAverageReward || []}
                 agents={configuredAgents}
               />
             </div>
-            
+
             <div className="chart-wrapper rounded-xl overflow-hidden shadow-sm">
               {results?.finalStats && (
-                <MetricBarChart 
+                <MetricBarChart
                   title="Final Average Reward Comparison"
                   data={results.finalStats || []}
                 />
