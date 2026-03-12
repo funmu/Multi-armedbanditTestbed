@@ -58,3 +58,4 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+/v2app/node_modules
