@@ -1,0 +1,6 @@
+Agent,Final_Reward,Percent_Optimal,Cumulative_Avg
+Greedy,0.983591,34.21,0.987189
+ε-Greedy (ε=0.01),1.326596,48.43,1.080074
+ε-Greedy (ε=0.1),1.398786,71.15,1.195448
+Optimistic (Q=5),1.412663,68.33,1.334870
+UCB (c=2),1.476996,75.72,1.223144
